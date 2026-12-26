@@ -13,6 +13,7 @@ class Writing extends Model
         'title',
         'type',
         'category',
+        'question',
         'original_content',
         'final_content',
         'ai_analysis',

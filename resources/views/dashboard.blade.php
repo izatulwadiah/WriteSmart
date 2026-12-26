@@ -8,6 +8,7 @@
     <title>Student Dashboard | WriteSmart</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     @php
         // Dashboard metrics are based on actual peer feedback, not writings.status.
         $dashboardWritings = \App\Models\Writing::query()
@@ -17,6 +18,7 @@
             ->get();
 
         $totalSubmissions = $dashboardWritings->count();
+
         $pendingSubmissions = $dashboardWritings->filter(function ($writing) {
             return ! $writing->peerFeedbackAssignments->contains(
                 fn ($assignment) => $assignment->feedback !== null
@@ -45,7 +47,6 @@
 
         $recentWritings = $dashboardWritings->take(5);
     @endphp
-
 
     <style>
         * {
@@ -147,18 +148,14 @@
 
         .menu-toggle .arrow {
             margin-left: auto;
-            transition: transform 0.2s;
+            font-size: 18px;
+            transition: none;
         }
 
-        .menu-toggle .arrow {
-    margin-left: auto;
-    font-size: 18px;
-    transition: none;
-}
+        .menu-toggle.open .arrow {
+            transform: none;
+        }
 
-.menu-toggle.open .arrow {
-    transform: none;
-}
         .submenu {
             display: flex;
             flex-direction: column;
@@ -184,23 +181,37 @@
             text-decoration: underline;
         }
 
-        /* LOGOUT */
+        /* LOGOUT - MATCH SUBMIT WRITING */
 
         .logout-section {
             margin-top: auto;
-            padding: 15px 17px;
+            padding: 0;
         }
 
         .logout-button {
-            border: none;
-            background: transparent;
-            color: white;
             display: flex;
             align-items: center;
             gap: 12px;
-            cursor: pointer;
-            font-size: 14px;
             width: 100%;
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: normal;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .logout-button:hover {
+            background: rgba(255, 255, 255, 0.13);
+        }
+
+        .logout-button svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
         }
 
         /* MAIN CONTENT */
@@ -516,20 +527,18 @@
                 padding: 6px 2px;
             }
 
-            .logout-button span:not(.menu-icon) {
+            .logout-button span {
                 display: none;
-            }
-
-            .menu-icon {
-                font-size: 18px;
-            }
-
-            .logout-section {
-                padding: 15px 5px;
             }
 
             .logout-button {
                 justify-content: center;
+                padding: 12px 5px;
+            }
+
+            .logout-section {
+                width: 100%;
+                padding: 0;
             }
 
             .main-content {
@@ -564,8 +573,19 @@
                 font-size: 12px;
             }
         }
-        .empty-submissions { text-align:center; padding:35px 15px !important; background:#f8f3fc !important; color:#675772; border-radius:8px !important; }
-        .empty-submissions a { color:#7524d9; font-weight:bold; }
+
+        .empty-submissions {
+            text-align: center;
+            padding: 35px 15px !important;
+            background: #f8f3fc !important;
+            color: #675772;
+            border-radius: 8px !important;
+        }
+
+        .empty-submissions a {
+            color: #7524d9;
+            font-weight: bold;
+        }
     </style>
 </head>
 
@@ -605,7 +625,7 @@
 
             </button>
 
-            <!-- SUBMENU - HIDDEN INITIALLY -->
+            <!-- SUBMENU -->
 
             <div class="submenu" id="myWritingsSubmenu" hidden>
 
@@ -629,9 +649,10 @@
             <!-- ANALYTICS -->
 
             <a href="{{ url('/analytics') }}" class="menu-link">
-    <span class="menu-icon">▥</span>
-    <span>Analytics</span>
-</a>
+                <span class="menu-icon">▥</span>
+                <span>Analytics</span>
+            </a>
+
         </nav>
 
         <!-- LOGOUT -->
@@ -642,15 +663,26 @@
                 @csrf
 
                 <button type="submit" class="logout-button">
-                    <span class="menu-icon">⇥</span>
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <path d="M16 17l5-5-5-5"/>
+                        <path d="M21 12H9"/>
+
+                    </svg>
+
                     <span>Log out</span>
+
                 </button>
+
             </form>
 
         </div>
 
     </aside>
-
 
     <!-- MAIN CONTENT -->
 
@@ -665,17 +697,21 @@
                 <span>{{ Auth::user()->name ?? 'Student' }}</span>
 
                 <span class="user-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.9"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
                     </svg>
                 </span>
 
             </a>
 
         </header>
-
 
         <!-- WELCOME -->
 
@@ -691,7 +727,6 @@
 
         </section>
 
-
         <!-- STUDENT DASHBOARD -->
 
         <section>
@@ -701,30 +736,36 @@
             </h3>
 
             <div class="stats-grid">
+
                 <div class="stat-card">
                     <div class="stat-icon icon-green">✎</div>
                     <div class="stat-number">{{ $totalSubmissions }}</div>
                     <div class="stat-label">Submissions</div>
                 </div>
+
                 <div class="stat-card">
                     <div class="stat-icon icon-yellow">🔔</div>
                     <div class="stat-number">{{ $pendingSubmissions }}</div>
                     <div class="stat-label">Pending<br>Feedback</div>
                 </div>
+
                 <div class="stat-card">
                     <div class="stat-icon icon-blue">🏅</div>
-                    <div class="stat-number">{{ $averageScore !== null ? number_format($averageScore, 1) . '/10' : '—' }}</div>
+                    <div class="stat-number">
+                        {{ $averageScore !== null ? number_format($averageScore, 1) . '/10' : '—' }}
+                    </div>
                     <div class="stat-label">Average Score</div>
                 </div>
+
                 <div class="stat-card">
                     <div class="stat-icon icon-purple">♧</div>
                     <div class="stat-number">{{ $reviewsGiven }}</div>
                     <div class="stat-label">Reviews Given</div>
                 </div>
+
             </div>
 
         </section>
-
 
         <!-- RECENT SUBMISSIONS -->
 
@@ -747,36 +788,63 @@
                     </thead>
 
                     <tbody>
+
                         @forelse($recentWritings as $writing)
+
                             @php
-                                $isReviewed = $writing->peerFeedbackAssignments->contains(fn ($assignment) => $assignment->feedback !== null);
+                                $isReviewed = $writing->peerFeedbackAssignments
+                                    ->contains(fn ($assignment) => $assignment->feedback !== null);
                             @endphp
+
                             <tr>
+
                                 <td>
                                     <div class="writing-info">
-                                        <div class="writing-avatar">{{ strtolower((string) $writing->type) === 'essay' ? '📝' : '📖' }}</div>
-                                        <div>
-                                            <div class="writing-title">{{ ucfirst($writing->type) }}: {{ $writing->title }}</div>
-                                            <div class="writing-date">Submitted {{ $writing->created_at->diffForHumans() }}</div>
+
+                                        <div class="writing-avatar">
+                                            {{ strtolower((string) $writing->type) === 'essay' ? '📝' : '📖' }}
                                         </div>
+
+                                        <div>
+                                            <div class="writing-title">
+                                                {{ ucfirst($writing->type) }}: {{ $writing->title }}
+                                            </div>
+
+                                            <div class="writing-date">
+                                                Submitted {{ $writing->created_at->diffForHumans() }}
+                                            </div>
+                                        </div>
+
                                     </div>
                                 </td>
+
                                 <td>
                                     <span class="status {{ $isReviewed ? 'reviewed' : 'pending' }}">
                                         {{ $isReviewed ? 'Feedback Received' : 'Pending Review' }}
                                     </span>
                                 </td>
+
                                 <td>
-                                    <a href="{{ route('writing.index') }}" class="view-button">View</a>
+                                    <a href="{{ route('writing.index') }}" class="view-button">
+                                        View
+                                    </a>
                                 </td>
+
                             </tr>
+
                         @empty
+
                             <tr>
                                 <td colspan="3" class="empty-submissions">
-                                    No submissions yet. <a href="{{ route('writing.create') }}">Submit your first writing</a>.
+                                    No submissions yet.
+                                    <a href="{{ route('writing.create') }}">
+                                        Submit your first writing
+                                    </a>.
                                 </td>
                             </tr>
+
                         @endforelse
+
                     </tbody>
 
                 </table>
@@ -788,7 +856,6 @@
     </main>
 
 </div>
-
 
 <!-- MY WRITINGS DROPDOWN SCRIPT -->
 
@@ -810,18 +877,22 @@
 
             toggle.setAttribute('aria-expanded', isOpen);
             toggle.classList.toggle('open', isOpen);
+
             arrow.textContent = isOpen ? '⌄' : '›';
 
         });
 
         // Temporary placeholder links
-        // Remove this listener when actual pages are created
         document.querySelectorAll('.placeholder-link').forEach(function (link) {
+
             link.addEventListener('click', function (event) {
+
                 if (this.getAttribute('href') === '#') {
                     event.preventDefault();
                 }
+
             });
+
         });
 
     });

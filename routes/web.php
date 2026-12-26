@@ -11,6 +11,7 @@ use App\Http\Controllers\TeacherClassAnalyticsController;
 use App\Models\User;
 use App\Models\Writing;
 use App\Models\PeerFeedback;
+use App\Models\SchoolClass;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -113,7 +114,13 @@ Route::middleware('auth')->group(function () {
     ])->name('profile.destroy');
 
     Route::get('/profile/edit-info', function () {
-        return view('profile.edit-info');
+
+        $classes = SchoolClass::orderBy('form_level')
+            ->orderBy('code')
+            ->get();
+
+        return view('profile.edit-info', compact('classes'));
+
     })->name('profile.info.edit');
 
     /*

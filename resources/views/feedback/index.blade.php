@@ -9,25 +9,153 @@
 
     <style>
         * { box-sizing: border-box; }
-        body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #251b35; background: #ead0f8; }
-        .layout { display: flex; min-height: 100vh; gap: 12px; }
-        .sidebar { width: 205px; flex: 0 0 205px; min-height: 100vh; padding: 15px 0; background: linear-gradient(180deg,#625cff 0%,#a84af5 65%,#d65df4 100%); border-radius: 0 12px 12px 0; display: flex; flex-direction: column; box-shadow: 2px 3px 8px rgba(67,35,120,.2); }
-        .logo { width: 110px; height: 110px; object-fit: contain; display: block; margin: 0 auto 18px; }
-        .nav-link, .nav-button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 17px; border: 0; background: transparent; color: white; text-decoration: none; font: inherit; font-size: 15px; text-align: left; cursor: pointer; border-radius: 0 25px 25px 0; }
-        .nav-link:hover, .nav-button:hover { background: rgba(255,255,255,.2); }
-        .nav-link.active { background: white; color: #7626db; font-weight: bold; }
-        .nav-icon { width: 20px; text-align: center; flex-shrink: 0; }
-        .arrow { margin-left: auto; }
-        .submenu { padding: 8px 12px 10px 49px; background: rgba(255,255,255,.15); }
-        .submenu[hidden] { display: none; }
-        .submenu a { display: block; color: white; font-size: 13px; padding: 9px 0; text-decoration: none; }
-        .submenu a:hover { text-decoration: underline; }
-        .logout { margin-top: auto; padding: 15px 17px; }
-        .logout button { color: white; background: none; border: none; cursor: pointer; font-size: 14px; }
-        .main { flex: 1; min-width: 0; padding: 26px 28px 45px 14px; background-image: linear-gradient(rgba(245,228,255,.62),rgba(245,228,255,.72)), url('{{ asset('images/feedback.bg.png') }}'); background-size: cover; background-position: center; }
-        .top { display: flex; justify-content: flex-end; margin-bottom: 38px; }
 
-        /* PROFILE - SAME AS STUDENT DASHBOARD */
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #251b35;
+            background: #ead0f8;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+            gap: 12px;
+        }
+
+        .sidebar {
+            width: 205px;
+            flex: 0 0 205px;
+            min-height: 100vh;
+            padding: 15px 0;
+            background: linear-gradient(180deg,#625cff 0%,#a84af5 65%,#d65df4 100%);
+            border-radius: 0 12px 12px 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 3px 8px rgba(67,35,120,.2);
+        }
+
+        .logo {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 18px;
+        }
+
+        .nav-link, .nav-button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px 17px;
+            border: 0;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            font: inherit;
+            font-size: 15px;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 0 25px 25px 0;
+        }
+
+        .nav-link:hover, .nav-button:hover {
+            background: rgba(255,255,255,.2);
+        }
+
+        .nav-link.active {
+            background: white;
+            color: #7626db;
+            font-weight: bold;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .arrow {
+            margin-left: auto;
+        }
+
+        .submenu {
+            padding: 8px 12px 10px 49px;
+            background: rgba(255,255,255,.15);
+        }
+
+        .submenu[hidden] {
+            display: none;
+        }
+
+        .submenu a {
+            display: block;
+            color: white;
+            font-size: 13px;
+            padding: 9px 0;
+            text-decoration: none;
+        }
+
+        .submenu a:hover {
+            text-decoration: underline;
+        }
+
+        /* LOGOUT - SAME AS SUBMIT WRITING */
+
+        .logout {
+            margin-top: auto;
+            padding: 0;
+        }
+
+        .logout-form {
+            margin-top: auto;
+        }
+
+        .logout button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 20px;
+            background: transparent;
+            border: 0;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            font-weight: normal;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .logout button:hover {
+            background: rgba(255,255,255,.13);
+        }
+
+        .logout button svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 26px 28px 45px 14px;
+            background-image:
+                linear-gradient(rgba(245,228,255,.62),rgba(245,228,255,.72)),
+                url('{{ asset('images/feedback.bg.png') }}');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .top {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 38px;
+        }
+
+        /* PROFILE */
 
         .profile {
             display: flex;
@@ -59,47 +187,222 @@
             display: block;
         }
 
-        .heading { margin-bottom: 24px; }
-        .heading h1 { margin: 0 0 8px; font-size: 30px; color: #40226d; }
-        .heading p { margin: 0; font-size: 15px; color: #675576; }
-        .summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-bottom: 24px; }
-        .summary-card { background: rgba(255,255,255,.91); padding: 20px; border-radius: 15px; box-shadow: 0 5px 18px rgba(74,31,106,.08); border: 1px solid rgba(175,131,211,.2); }
-        .summary-card strong { display: block; font-size: 29px; color: #6d2fc7; margin-bottom: 5px; }
-        .summary-card span { color: #675576; font-size: 14px; }
-        .panel { background: rgba(255,255,255,.94); padding: 25px; border-radius: 17px; box-shadow: 0 8px 24px rgba(74,31,106,.1); }
-        .panel-title { margin: 0 0 20px; font-size: 20px; color: #382050; }
-        .task { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px; border: 1px solid #e9ddf4; border-radius: 13px; margin-bottom: 12px; background: #fcf9ff; }
-        .task h3 { margin: 0 0 7px; font-size: 16px; color: #3b2254; }
-        .task p { margin: 4px 0; color: #766781; font-size: 13px; }
-        .task-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
-        .pill { display: inline-block; border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-        .pill.pending { background: #fff0c5; color: #986400; }
-        .pill.submitted { background: #dcf7e5; color: #267547; }
-        .action { display: inline-block; background: #782ed4; color: white; padding: 10px 16px; border-radius: 22px; font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; }
-        .action:hover { background: #5e20ad; }
-        .done { color: #48785c; font-size: 13px; font-weight: bold; }
-        .empty { text-align: center; padding: 50px 15px; color: #75647e; }
-        .empty .emoji { font-size: 42px; margin-bottom: 12px; }
-        .alert { margin-bottom: 18px; padding: 12px 16px; border-radius: 10px; background: #e1f8e8; color: #256b41; }
-        .pagination { margin-top: 20px; }
+        .heading {
+            margin-bottom: 24px;
+        }
+
+        .heading h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+            color: #40226d;
+        }
+
+        .heading p {
+            margin: 0;
+            font-size: 15px;
+            color: #675576;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card {
+            background: rgba(255,255,255,.91);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(74,31,106,.08);
+            border: 1px solid rgba(175,131,211,.2);
+        }
+
+        .summary-card strong {
+            display: block;
+            font-size: 29px;
+            color: #6d2fc7;
+            margin-bottom: 5px;
+        }
+
+        .summary-card span {
+            color: #675576;
+            font-size: 14px;
+        }
+
+        .panel {
+            background: rgba(255,255,255,.94);
+            padding: 25px;
+            border-radius: 17px;
+            box-shadow: 0 8px 24px rgba(74,31,106,.1);
+        }
+
+        .panel-title {
+            margin: 0 0 20px;
+            font-size: 20px;
+            color: #382050;
+        }
+
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 18px;
+            border: 1px solid #e9ddf4;
+            border-radius: 13px;
+            margin-bottom: 12px;
+            background: #fcf9ff;
+        }
+
+        .task h3 {
+            margin: 0 0 7px;
+            font-size: 16px;
+            color: #3b2254;
+        }
+
+        .task p {
+            margin: 4px 0;
+            color: #766781;
+            font-size: 13px;
+        }
+
+        .task-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .pill {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 7px 13px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pill.pending {
+            background: #fff0c5;
+            color: #986400;
+        }
+
+        .pill.submitted {
+            background: #dcf7e5;
+            color: #267547;
+        }
+
+        .action {
+            display: inline-block;
+            background: #782ed4;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 22px;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .action:hover {
+            background: #5e20ad;
+        }
+
+        .done {
+            color: #48785c;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px 15px;
+            color: #75647e;
+        }
+
+        .empty .emoji {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .alert {
+            margin-bottom: 18px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: #e1f8e8;
+            color: #256b41;
+        }
+
+        .pagination {
+            margin-top: 20px;
+        }
 
         @media(max-width: 850px) {
-            .summary { grid-template-columns: 1fr; }
-            .task { align-items: flex-start; flex-direction: column; }
-            .task-right { justify-content: flex-start; }
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .task {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .task-right {
+                justify-content: flex-start;
+            }
         }
 
         @media(max-width: 600px) {
-            .sidebar { width: 65px; flex-basis: 65px; }
-            .logo { width: 48px; height: 48px; }
-            .nav-link, .nav-button { justify-content: center; padding: 14px 5px; }
-            .nav-text, .arrow { display: none; }
-            .submenu { padding: 8px 4px; text-align: center; }
-            .submenu a { font-size: 10px; }
-            .logout { padding: 12px 5px; text-align: center; }
-            .main { padding: 22px 12px; }
-            .heading h1 { font-size: 25px; }
-            .panel { padding: 16px; }
+            .sidebar {
+                width: 65px;
+                flex-basis: 65px;
+            }
+
+            .logo {
+                width: 48px;
+                height: 48px;
+            }
+
+            .nav-link, .nav-button {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .nav-text, .arrow {
+                display: none;
+            }
+
+            .submenu {
+                padding: 8px 4px;
+                text-align: center;
+            }
+
+            .submenu a {
+                font-size: 10px;
+            }
+
+            .logout {
+                padding: 0;
+            }
+
+            .logout button {
+                justify-content: center;
+                padding: 12px 5px;
+            }
+
+            .main {
+                padding: 22px 12px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
         }
     </style>
 </head>
@@ -162,13 +465,30 @@
 
         </nav>
 
+        <!-- LOGOUT -->
+
         <div class="logout">
 
-            <form method="POST" action="{{ route('logout') }}">
+            <form method="POST" action="{{ route('logout') }}" class="logout-form">
                 @csrf
 
                 <button type="submit">
-                    ⇥ <span class="nav-text">Log out</span>
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <path d="M16 17l5-5-5-5"/>
+                        <path d="M21 12H9"/>
+
+                    </svg>
+
+                    <span class="nav-text">Log out</span>
+
                 </button>
 
             </form>

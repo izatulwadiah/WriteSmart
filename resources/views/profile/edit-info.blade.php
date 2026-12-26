@@ -57,15 +57,14 @@
         .back-icon {
             width: 24px;
             height: 24px;
-
-            border: 2px solid #222;
-            border-radius: 50%;
-
+            border: none;
+            background: transparent;
             display: flex;
             align-items: center;
             justify-content: center;
-
-            font-size: 15px;
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1;
         }
 
         .back-button:hover {
@@ -543,6 +542,25 @@
                     @enderror
 
                 </div>
+
+                @if (Auth::user()->role === 'student')
+                    <div class="form-row">
+                        <label for="school_class_id">Class</label>
+                        <span class="colon">:</span>
+                        <select id="school_class_id" name="school_class_id" class="form-input" required>
+                            <option value="">Select class</option>
+                            @foreach ($classes as $schoolClass)
+                                <option value="{{ $schoolClass->id }}"
+                                    @selected((string) old('school_class_id', Auth::user()->school_class_id) === (string) $schoolClass->id)>
+                                    Form {{ $schoolClass->form_level }} — {{ $schoolClass->code }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('school_class_id')
+                            <p class="input-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+                @endif
 
             </div>
 

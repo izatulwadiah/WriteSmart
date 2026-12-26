@@ -116,17 +116,37 @@
             text-decoration: underline;
         }
 
-        .logout {
+        /* LOGOUT - SAME STYLE AS SUBMIT WRITING */
+
+        .logout-form {
             margin-top: auto;
-            padding: 15px 17px;
         }
 
-        .logout button {
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 20px;
+            background: transparent;
+            border: 0;
             color: white;
-            background: none;
-            border: none;
-            cursor: pointer;
+            text-decoration: none;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 14px;
+            font-weight: normal;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,.13);
+        }
+
+        .nav-item svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
         }
 
         /* ANALYTICS BACKGROUND */
@@ -382,9 +402,13 @@
                 font-size: 10px;
             }
 
-            .logout {
-                padding: 12px 5px;
-                text-align: center;
+            .logout-form {
+                margin-top: auto;
+            }
+
+            .nav-item {
+                justify-content: center;
+                padding: 14px 5px;
             }
 
             .main {
@@ -410,7 +434,7 @@
 
 <div class="layout">
 
-    <!-- SIDEBAR: SAME AS PEER FEEDBACK -->
+    <!-- SIDEBAR -->
 
     <aside class="sidebar">
 
@@ -461,15 +485,21 @@
 
         </nav>
 
-        <div class="logout">
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
+        <!-- LOGOUT -->
 
-                <button type="submit">
-                    ⇥ <span class="nav-text">Log out</span>
-                </button>
-            </form>
-        </div>
+        <form method="POST" action="{{ route('logout') }}" class="logout-form">
+            @csrf
+
+            <button type="submit" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <path d="M16 17l5-5-5-5"/>
+                    <path d="M21 12H9"/>
+                </svg>
+                <span class="nav-text">Log out</span>
+            </button>
+        </form>
 
     </aside>
 
@@ -482,9 +512,13 @@
         <header class="top">
             <a href="{{ route('profile.edit') }}" class="user-profile">
                 <span>{{ Auth::user()->name ?? 'Student' }}</span>
+
                 <span class="user-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.9"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
                     </svg>
@@ -513,7 +547,13 @@
             </div>
 
             <div class="summary-card">
-                <strong>@if($writingImprovement !== null){{ $writingImprovement > 0 ? '+' : '' }}{{ number_format($writingImprovement, 1) }}@else—@endif</strong>
+                <strong>
+                    @if($writingImprovement !== null)
+                        {{ $writingImprovement > 0 ? '+' : '' }}{{ number_format($writingImprovement, 1) }}
+                    @else
+                        —
+                    @endif
+                </strong>
                 <span>Writing Improvement (score points)</span>
             </div>
 
@@ -642,7 +682,6 @@
         });
 
         // Peer Feedback chart
-        // Real data will be connected in Step 4.
 
         const chartElement = document.getElementById('peerChart');
 

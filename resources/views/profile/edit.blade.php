@@ -61,17 +61,9 @@
         }
 
         .back-icon {
-            width: 24px;
-            height: 24px;
-
-            border: 2px solid #222;
-            border-radius: 50%;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-size: 15px;
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1;
         }
 
         .back-button:hover {

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,9 +25,60 @@
         .main-content { flex: 1; min-width: 0; min-height: 100vh; background: #f1e1ff url('{{ asset('images/writing-bg.png') }}') center / cover no-repeat; }
         .topbar { display: flex; justify-content: space-between; align-items: center; padding: 28px 35px 16px; }
         .page-title { font-size: 20px; font-weight: bold; margin: 0; }
-        .user-area { color: #21182a; font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-        .user-icon { color: #7421d8; font-size: 21px; }
+        .user-area { color: #21182a; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .user-icon { display: flex; align-items: center; justify-content: center; color: #7621dc; }
         .content { max-width: 1250px; margin: 8px auto; padding: 0 35px 50px; }
+
+        /* Writing Question */
+        .question-box {
+            background: rgba(255,255,255,.97);
+            border: 1px solid #dfd0e9;
+            border-left: 4px solid #7621dc;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 8px rgba(0,0,0,.06);
+        }
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #e9d9fa;
+        }
+        .question-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1e5ff;
+            color: #7621dc;
+            border-radius: 10px;
+            font-size: 22px;
+        }
+        .question-label {
+            font-size: 15px;
+            font-weight: bold;
+            color: #7621dc;
+            margin: 0 0 4px;
+        }
+        .question-subtitle {
+            font-size: 12px;
+            color: #80728e;
+            margin: 0;
+        }
+        .question-text {
+            font-size: 14px;
+            color: #302439;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin: 0;
+        }
+
         .results-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 22px; }
         .column { min-width: 0; }
         .section-title { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
@@ -56,9 +108,24 @@
         .editor-panel textarea { width: 100%; min-height: 180px; resize: vertical; padding: 15px; border: 1px solid #b995d8; border-radius: 8px; background: white; line-height: 1.6; font-size: 14px; }
         .editor-note { font-size: 12px; color: #5f526b; margin: 6px 0 0; }
         .alert { padding: 12px 15px; margin-bottom: 18px; border-radius: 8px; background: #fff0f0; color: #a82424; font-size: 13px; }
-        @media (max-width: 900px) { .sidebar { width: 175px; } .content { padding: 0 20px 40px; } .topbar { padding: 22px 20px; } .results-grid { gap: 15px; } }
-        @media (max-width: 700px) { .results-grid { grid-template-columns: 1fr; } .feedback-box { min-height: 150px; } }
-        @media (max-width: 560px) { .page { display: block; } .sidebar { width: 100%; min-height: auto; border-radius: 0; } .logout-form { margin-top: 8px; } .topbar { gap: 10px; } }
+
+        @media (max-width: 900px) {
+            .sidebar { width: 175px; }
+            .content { padding: 0 20px 40px; }
+            .topbar { padding: 22px 20px; }
+            .results-grid { gap: 15px; }
+        }
+        @media (max-width: 700px) {
+            .results-grid { grid-template-columns: 1fr; }
+            .feedback-box { min-height: 150px; }
+        }
+        @media (max-width: 560px) {
+            .page { display: block; }
+            .sidebar { width: 100%; min-height: auto; border-radius: 0; }
+            .logout-form { margin-top: 8px; }
+            .topbar { gap: 10px; }
+        }
+
         /* Congratulations popup */
         .success-overlay[hidden] { display: none !important; }
         .success-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(28,17,43,.48); display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -76,66 +143,148 @@
 @php
     $original = $draft['original_content'] ?? '';
     $corrected = $analysis['corrected_writing'] ?? $original;
+    $question = $draft['question'] ?? 'No writing question provided.';
     $grammar = $analysis['grammar_corrections'] ?? [];
     $vocabulary = $analysis['vocabulary_suggestions'] ?? [];
     $sentences = $analysis['sentence_structure_suggestions'] ?? [];
     $grammarCount = $analysis['grammar_count'] ?? count($grammar);
 @endphp
+
 <div class="page">
     <aside class="sidebar">
-        <div class="logo-area"><img src="{{ asset('images/logo.png') }}" alt="WriteSmart Logo"></div>
+        <div class="logo-area">
+            <img src="{{ asset('images/logo.png') }}" alt="WriteSmart Logo">
+        </div>
+
         <a class="nav-item" href="{{ route('dashboard') }}">▦ &nbsp; Dashboard</a>
-        <button type="button" class="nav-item nav-parent" id="writingToggle" onclick="toggleWritingMenu()" aria-expanded="true"><span class="nav-left">✎ &nbsp; My Writings</span><span id="writingArrow">⌄</span></button>
+
+        <button type="button" class="nav-item nav-parent" id="writingToggle" onclick="toggleWritingMenu()" aria-expanded="true">
+            <span class="nav-left">✎ &nbsp; My Writings</span>
+            <span id="writingArrow">⌄</span>
+        </button>
+
         <div class="sub-menu" id="writingMenu">
             <a class="sub-item active" href="{{ route('writing.create') }}">Submit Writing</a>
             <a class="sub-item" href="{{ route('writing.index') }}">View Writings</a>
         </div>
+
         <a class="nav-item" href="#">▤ &nbsp; Feedback</a>
         <a class="nav-item" href="#">▥ &nbsp; Analytics</a>
-        <form class="logout-form" method="POST" action="{{ route('logout') }}">@csrf<button class="nav-item" type="submit">↪ &nbsp; Log out</button></form>
+
+        <form class="logout-form" method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button class="nav-item" type="submit">↪ &nbsp; Log out</button>
+        </form>
     </aside>
+
     <main class="main-content">
-        <header class="topbar"><h1 class="page-title">Submit Writing</h1><a href="{{ route('profile.edit') }}" class="user-area">{{ Auth::user()->name }} <span class="user-icon">♙</span></a></header>
+        <header class="topbar">
+            <h1 class="page-title">Submit Writing</h1>
+            <a href="{{ route('profile.edit') }}" class="user-area">
+                {{ Auth::user()->name }}
+                <span class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="7" r="4"/>
+                        <path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
+                    </svg>
+                </span>
+            </a>
+        </header>
+
         <section class="content">
-            @if ($errors->any())<div class="alert">{{ $errors->first() }}</div>@endif
+            @if ($errors->any())
+                <div class="alert">{{ $errors->first() }}</div>
+            @endif
+
+            <!-- Writing Question / Task -->
+            <div class="question-box">
+                <div class="question-header">
+                    <div class="question-icon" aria-hidden="true">&#9998;</div>
+                    <div>
+                        <p class="question-label">Writing Question / Task</p>
+                        <p class="question-subtitle">Read the instructions carefully before writing.</p>
+                    </div>
+                </div>
+                <div class="question-text">{{ trim($question) }}</div>
+            </div>
+
             <div class="results-grid">
                 <div class="column">
                     <div class="essay-section">
                         <h2 class="section-title">Writing Content</h2>
                         <div class="essay-box" id="originalEssay">{{ $original }}</div>
                     </div>
+
                     <div class="essay-section">
                         <h2 class="section-title">Suggested Corrections</h2>
                         <div class="essay-box" id="correctedEssay">{{ $corrected }}</div>
                     </div>
                 </div>
+
                 <div class="column">
                     <h2 class="section-title">AI Writing Assistant</h2>
+
                     <div class="feedback-box">
                         <p class="feedback-summary">{{ $grammarCount }} grammar correction(s)</p>
+
                         <h3 class="feedback-category">Grammar</h3>
                         @forelse ($grammar as $item)
-                            <div class="feedback-item"><span class="original">{{ $item['original'] ?? '' }}</span><span class="arrow">→</span><span class="suggestion">{{ $item['correction'] ?? '' }}</span>@if (!empty($item['explanation']))<div class="feedback-explanation">{{ $item['explanation'] }}</div>@endif</div>
-                        @empty <p class="muted">No grammar corrections suggested.</p> @endforelse
+                            <div class="feedback-item">
+                                <span class="original">{{ $item['original'] ?? '' }}</span>
+                                <span class="arrow">→</span>
+                                <span class="suggestion">{{ $item['correction'] ?? '' }}</span>
+                                @if (!empty($item['explanation']))
+                                    <div class="feedback-explanation">{{ $item['explanation'] }}</div>
+                                @endif
+                            </div>
+                        @empty
+                            <p class="muted">No grammar corrections suggested.</p>
+                        @endforelse
+
                         <h3 class="feedback-category">Vocabulary</h3>
                         @forelse ($vocabulary as $item)
-                            <div class="feedback-item"><span class="original">{{ $item['original'] ?? '' }}</span><span class="arrow">→</span><span class="suggestion">{{ $item['suggestion'] ?? '' }}</span>@if (!empty($item['explanation']))<div class="feedback-explanation">{{ $item['explanation'] }}</div>@endif</div>
-                        @empty <p class="muted">No vocabulary suggestions.</p> @endforelse
+                            <div class="feedback-item">
+                                <span class="original">{{ $item['original'] ?? '' }}</span>
+                                <span class="arrow">→</span>
+                                <span class="suggestion">{{ $item['suggestion'] ?? '' }}</span>
+                                @if (!empty($item['explanation']))
+                                    <div class="feedback-explanation">{{ $item['explanation'] }}</div>
+                                @endif
+                            </div>
+                        @empty
+                            <p class="muted">No vocabulary suggestions.</p>
+                        @endforelse
+
                         <h3 class="feedback-category">Sentence Structure</h3>
                         @forelse ($sentences as $item)
-                            <div class="feedback-item"><span class="original">{{ $item['original'] ?? '' }}</span><span class="arrow">→</span><span class="suggestion">{{ $item['suggestion'] ?? '' }}</span>@if (!empty($item['explanation']))<div class="feedback-explanation">{{ $item['explanation'] }}</div>@endif</div>
-                        @empty <p class="muted">No sentence structure suggestions.</p> @endforelse
+                            <div class="feedback-item">
+                                <span class="original">{{ $item['original'] ?? '' }}</span>
+                                <span class="arrow">→</span>
+                                <span class="suggestion">{{ $item['suggestion'] ?? '' }}</span>
+                                @if (!empty($item['explanation']))
+                                    <div class="feedback-explanation">{{ $item['explanation'] }}</div>
+                                @endif
+                            </div>
+                        @empty
+                            <p class="muted">No sentence structure suggestions.</p>
+                        @endforelse
                     </div>
                 </div>
             </div>
+
             <div class="editor-panel" id="editorPanel">
                 <h2 class="section-title">Final Writing</h2>
                 <textarea id="finalEditor" maxlength="10000" aria-label="Edit your final writing">{{ $original }}</textarea>
-                <p class="editor-note">You can edit the essay yourself or apply the AI corrections. The final version will be saved when you submit.</p>
+                <p class="editor-note">
+                    You can edit the essay yourself or apply the AI corrections.
+                    The final version will be saved when you submit.
+                </p>
             </div>
+
             <form id="submitForm" method="POST" action="{{ route('writing.store') }}">
                 @csrf
                 <input type="hidden" id="finalContent" name="final_content" value="{{ $original }}">
+
                 <div class="actions">
                     <button type="button" class="btn btn-back" onclick="goBack()">Back</button>
                     <button type="button" class="btn btn-edit" onclick="editMyself()">Edit Myself</button>
@@ -146,6 +295,7 @@
         </section>
     </main>
 </div>
+
 <div id="successModal" class="success-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="successTitle">
     <div class="success-modal">
         <div class="success-icon">✓</div>
@@ -157,43 +307,63 @@
         </div>
     </div>
 </div>
+
 <script>
     const originalWriting = @json($original);
     const correctedWriting = @json($corrected);
+
     const editor = document.getElementById('finalEditor');
     const editorPanel = document.getElementById('editorPanel');
     const finalContent = document.getElementById('finalContent');
     const submitForm = document.getElementById('submitForm');
+
     function toggleWritingMenu() {
         const menu = document.getElementById('writingMenu');
         menu.hidden = !menu.hidden;
+
         document.getElementById('writingArrow').textContent = menu.hidden ? '›' : '⌄';
-        document.getElementById('writingToggle').setAttribute('aria-expanded', String(!menu.hidden));
+
+        document.getElementById('writingToggle').setAttribute(
+            'aria-expanded',
+            String(!menu.hidden)
+        );
     }
+
     function editMyself() {
         editorPanel.classList.add('visible');
         editor.focus();
         editorPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+
     function applyCorrections() {
         editor.value = correctedWriting;
         finalContent.value = correctedWriting;
+
         editorPanel.classList.add('visible');
         editorPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    function goBack() { window.location.href = @json(route('writing.create')); }
+
+    function goBack() {
+        window.location.href = @json(route('writing.create'));
+    }
+
     submitForm.addEventListener('submit', async function (event) {
         event.preventDefault();
+
         finalContent.value = editor.value.trim();
+
         if (finalContent.value.length < 10 || finalContent.value.length > 10000) {
             alert('Final writing must be between 10 and 10000 characters.');
             editorPanel.classList.add('visible');
             editor.focus();
             return;
         }
+
         const button = document.getElementById('submitButton');
+
         button.disabled = true;
         button.textContent = 'Submitting...';
+
         try {
             const response = await fetch(submitForm.action, {
                 method: 'POST',
@@ -203,18 +373,25 @@
                 },
                 body: new FormData(submitForm)
             });
+
             const contentType = response.headers.get('content-type') || '';
+
             if (!contentType.includes('application/json')) {
                 throw new Error('Server returned a page instead of JSON. Please check WritingController::store().');
             }
+
             const data = await response.json();
+
             if (!response.ok || data.success !== true) {
                 const errors = data.errors ? Object.values(data.errors).flat().join(' ') : '';
                 throw new Error(errors || data.message || 'Unable to save writing.');
             }
+
             document.getElementById('successModal').hidden = false;
+
         } catch (error) {
             alert(error.message);
+
             button.disabled = false;
             button.textContent = 'Submit';
         }

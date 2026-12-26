@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -245,6 +246,19 @@
             min-height: 260px;
             resize: vertical;
             line-height: 1.6;
+        }
+
+        /* WRITING QUESTION */
+
+        .question-textarea {
+            min-height: 110px;
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: #71677c;
+            line-height: 1.6;
+            margin-top: 7px;
         }
 
         .character-count {
@@ -522,30 +536,58 @@
                         type="text"
                         id="title"
                         maxlength="255"
-                        placeholder=""
+                        placeholder="Enter your writing title"
                         required
                     >
                 </div>
 
                 <!-- TYPE & CATEGORY -->
                 <div class="form-row">
+
                     <div class="form-group">
                         <label for="type">Type (Form Level)</label>
+
                         <select id="type" required disabled>
-                            <option value="{{ $writingType }}" selected>{{ $writingType }} (Form {{ $formLevel }})</option>
+                            <option value="{{ $writingType }}" selected>
+                                {{ $writingType }} (Form {{ $formLevel }})
+                            </option>
                         </select>
                     </div>
 
                     <div class="form-group">
                         <label for="category">Category (Writing Format)</label>
+
                         <select id="category" required disabled>
                             <option value="">Select form level first</option>
                         </select>
                     </div>
+
+                </div>
+
+                <!-- WRITING QUESTION / TASK -->
+                <div class="form-group">
+
+                    <label for="question">
+                        Writing Question / Task
+                    </label>
+
+                    <textarea
+                        id="question"
+                        class="question-textarea"
+                        maxlength="5000"
+                        placeholder="Enter the question or writing instructions given by your teacher or from your learning materials..."
+                        required
+                    ></textarea>
+
+                    <div class="form-hint">
+                        Enter the writing question, topic or instructions that you need to answer.
+                    </div>
+
                 </div>
 
                 <!-- WRITING CONTENT -->
                 <div class="form-group">
+
                     <label for="writingContent">
                         Writing Content
                     </label>
@@ -553,7 +595,7 @@
                     <textarea
                         id="writingContent"
                         maxlength="10000"
-                        placeholder=""
+                        placeholder="Write your answer here..."
                         required
                     ></textarea>
 
@@ -561,6 +603,7 @@
                         <span id="characterCount">0</span>
                         / 10000 characters
                     </div>
+
                 </div>
 
                 <!-- BUTTONS -->
@@ -594,6 +637,7 @@
 <!-- LOADING OVERLAY -->
 <div class="loading-overlay" id="loadingOverlay">
     <div class="loading-box">
+
         <div class="spinner"></div>
 
         <h3>Analysing your writing...</h3>
@@ -602,6 +646,7 @@
             WriteSmart AI is checking your grammar,
             vocabulary and sentence structure.
         </p>
+
     </div>
 </div>
 
@@ -611,6 +656,9 @@
 
     const writingContent =
         document.getElementById('writingContent');
+
+    const questionInput =
+        document.getElementById('question');
 
     const aiButton =
         document.getElementById('aiButton');
@@ -623,38 +671,61 @@
 
     let analysing = false;
 
-    // Only show writing formats suitable for the selected form level.
+    // Writing form level and categories
     const typeSelect = document.getElementById('type');
     const categorySelect = document.getElementById('category');
+
     const writingCategories = @json($writingCategories);
 
     function updateCategories() {
+
         const options = writingCategories[typeSelect.value] || [];
+
         categorySelect.replaceChildren();
+
         const placeholder = document.createElement('option');
+
         placeholder.value = '';
-        placeholder.textContent = options.length ? 'Select category' : 'Select form level first';
+
+        placeholder.textContent = options.length
+            ? 'Select category'
+            : 'Select form level first';
+
         categorySelect.appendChild(placeholder);
+
         options.forEach(function (name) {
+
             const option = document.createElement('option');
+
             option.value = name;
             option.textContent = name;
+
             categorySelect.appendChild(option);
+
         });
+
         categorySelect.disabled = options.length === 0;
+
         updateButton();
     }
+
     typeSelect.addEventListener('change', updateCategories);
 
+
+    // Enable AI button only when all required fields are completed
     function updateButton() {
+
         const title =
             document.getElementById('title').value.trim();
 
         const type =
-            document.getElementById('type').value;
+            typeSelect.value;
 
         const category =
-            document.getElementById('category').value;
+            categorySelect.value;
+
+        const question =
+            questionInput.value.trim();
 
         const content =
             writingContent.value.trim();
@@ -667,19 +738,32 @@
             !title ||
             !type ||
             !category ||
+            !question ||
             content.length < 10;
     }
 
-    ['title', 'type', 'category', 'writingContent']
-        .forEach(id => {
-            document.getElementById(id)
-                .addEventListener('input', updateButton);
 
-            document.getElementById(id)
-                .addEventListener('change', updateButton);
-        });
+    // Listen for changes in all form fields
+    [
+        'title',
+        'type',
+        'category',
+        'question',
+        'writingContent'
+    ].forEach(id => {
 
+        document.getElementById(id)
+            .addEventListener('input', updateButton);
+
+        document.getElementById(id)
+            .addEventListener('change', updateButton);
+
+    });
+
+
+    // Sidebar menu
     function toggleWritingMenu() {
+
         const menu =
             document.getElementById('writingMenu');
 
@@ -699,17 +783,32 @@
         );
     }
 
+
+    // Cancel writing
     function cancelWriting() {
+
         window.location.href = "{{ route('dashboard') }}";
+
     }
 
+
+    // Display error message
     function showError(message) {
+
         errorBox.textContent = message;
+
         errorBox.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     }
 
+
+    // Submit writing for AI analysis
     writingForm.addEventListener('submit', async function (event) {
+
         event.preventDefault();
 
         if (analysing) return;
@@ -717,78 +816,126 @@
         errorBox.style.display = 'none';
 
         const payload = {
+
             title: document.getElementById('title').value.trim(),
-            type: document.getElementById('type').value,
-            category: document.getElementById('category').value,
+
+            type: typeSelect.value,
+
+            category: categorySelect.value,
+
+            question: questionInput.value.trim(),
+
             writing_content: writingContent.value.trim()
+
         };
 
+
+        // Validate all fields
         if (
             !payload.title ||
             !payload.type ||
             !payload.category ||
+            !payload.question ||
             payload.writing_content.length < 10
         ) {
-            showError('Please complete all fields before analysing.');
+
+            showError(
+                'Please complete all fields before analysing.'
+            );
+
             return;
         }
 
+
         analysing = true;
+
         updateButton();
 
         aiButton.textContent = 'Analysing...';
+
         loading.style.display = 'flex';
 
+
         try {
+
             const response = await fetch(
                 "{{ route('writing.analyze') }}",
                 {
+
                     method: 'POST',
+
                     headers: {
+
                         'Content-Type': 'application/json',
+
                         'Accept': 'application/json',
+
                         'X-CSRF-TOKEN':
                             document.querySelector(
                                 'meta[name="csrf-token"]'
                             ).content
+
                     },
+
                     body: JSON.stringify(payload)
+
                 }
             );
 
+
             const data = await response.json();
 
+
             if (!response.ok || !data.success) {
+
                 let message =
                     data.message || 'Unable to analyse writing.';
 
                 if (data.errors) {
+
                     message = Object.values(data.errors)
                         .flat()
                         .join(' ');
+
                 }
 
                 throw new Error(message);
+
             }
 
+
             if (!data.redirect) {
+
                 throw new Error(
                     'AI analysis completed but result URL is missing.'
                 );
+
             }
+
 
             window.location.href = data.redirect;
 
+
         } catch (error) {
+
             showError(error.message);
+
             analysing = false;
+
             aiButton.textContent = 'AI Assistant';
+
             loading.style.display = 'none';
+
             updateButton();
+
         }
+
     });
 
+
+    // Initialize categories
     updateCategories();
+
 </script>
 
 </body>
