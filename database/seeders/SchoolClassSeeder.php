@@ -13,26 +13,32 @@ class SchoolClassSeeder extends Seeder
             [
                 'name' => 'Universiti Malaya',
                 'code' => 'UM',
+                'form_level' => 1,
             ],
             [
                 'name' => 'Universiti Kebangsaan Malaysia',
                 'code' => 'UKM',
+                'form_level' => 1,
             ],
             [
                 'name' => 'Universiti Utara Malaysia',
                 'code' => 'UUM',
+                'form_level' => 1,
             ],
             [
                 'name' => 'Universiti Sains Malaysia',
                 'code' => 'USM',
+                'form_level' => 5,
             ],
             [
                 'name' => 'Universiti Malaysia Sabah',
                 'code' => 'UMS',
+                'form_level' => 5,
             ],
             [
                 'name' => 'Universiti Teknologi MARA',
                 'code' => 'UiTM',
+                'form_level' => 5,
             ],
         ];
 
@@ -41,6 +47,7 @@ class SchoolClassSeeder extends Seeder
                 ['code' => $class['code']],
                 [
                     'name' => $class['name'],
+                    'form_level' => $class['form_level'],
                     'updated_at' => now(),
                 ]
             );

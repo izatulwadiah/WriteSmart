@@ -209,7 +209,7 @@
             margin-bottom: 12px;
         }
 
-        /* SOCIAL REGISTER BUTTONS (GOOGLE & FACEBOOK) */
+        /* GOOGLE SOCIAL REGISTER BUTTON */
         .social-title {
             text-align: center;
             font-size: 11px;

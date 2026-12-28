@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -8,7 +9,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('peer_feedback', function (Blueprint $table) {
+        Schema::create('peer_feedback', function (Blueprint $table) {
+            $table->id();
+
             $table->foreignId('assignment_id')
                 ->unique()
                 ->constrained('peer_feedback_assignments')
@@ -33,30 +36,13 @@ return new class extends Migration
             $table->unsignedTinyInteger('teacher_rating')->nullable();
             $table->text('teacher_guidance')->nullable();
             $table->timestamp('teacher_reviewed_at')->nullable();
+
+            $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::table('peer_feedback', function (Blueprint $table) {
-            $table->dropForeign(['assignment_id']);
-            $table->dropUnique(['assignment_id']);
-
-            $table->dropColumn([
-                'assignment_id',
-                'idea_score',
-                'idea_comment',
-                'idea_suggestion',
-                'clarity_score',
-                'clarity_comment',
-                'clarity_suggestion',
-                'organisation_score',
-                'organisation_comment',
-                'organisation_suggestion',
-                'teacher_rating',
-                'teacher_guidance',
-                'teacher_reviewed_at',
-            ]);
-        });
+        Schema::dropIfExists('peer_feedback');
     }
 };

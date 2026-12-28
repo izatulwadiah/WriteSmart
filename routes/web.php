@@ -247,7 +247,7 @@ Route::middleware('auth')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| Socialite Routes (Google & Facebook)
+| Google Socialite Route
 |--------------------------------------------------------------------------
 */
 
@@ -265,28 +265,6 @@ Route::get('/auth/google/callback', function () {
     ], [
         'name' => $googleUser->name,
         'google_id' => $googleUser->id,
-        'password' => bcrypt(Str::random(16)),
-    ]);
-
-    Auth::login($user);
-
-    return redirect()->route('dashboard');
-});
-
-// Facebook Login
-Route::get('/auth/facebook/redirect', function () {
-    return Socialite::driver('facebook')->redirect();
-})->name('auth.facebook');
-
-Route::get('/auth/facebook/callback', function () {
-
-    $facebookUser = Socialite::driver('facebook')->user();
-
-    $user = User::updateOrCreate([
-        'email' => $facebookUser->email,
-    ], [
-        'name' => $facebookUser->name,
-        'facebook_id' => $facebookUser->id,
         'password' => bcrypt(Str::random(16)),
     ]);
 
