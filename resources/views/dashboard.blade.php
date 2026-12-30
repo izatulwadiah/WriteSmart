@@ -487,53 +487,78 @@
             }
         }
 
+        /* MOBILE MENU BUTTON - HIDDEN ON TABLET AND DESKTOP */
+        .mobile-menu-button {
+            display: none;
+        }
+
+        .sidebar-overlay {
+            display: none;
+        }
+
         @media (max-width: 600px) {
             .dashboard-container {
+                display: block;
+                min-height: 100vh;
                 gap: 0;
             }
 
             .sidebar {
-                width: 65px;
-                min-width: 65px;
-                align-items: center;
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                z-index: 1001;
+                width: 240px;
+                min-width: 240px;
+                min-height: 100vh;
+                align-items: stretch;
+                border-radius: 0 12px 12px 0;
+                transform: translateX(-105%);
+                transition: transform 0.25s ease;
+                overflow-y: auto;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
             }
 
             .sidebar-logo {
-                width: 45px;
-                height: 45px;
+                width: 90px;
+                height: 90px;
             }
 
             .menu-link {
-                justify-content: center;
-                padding: 13px 5px;
+                justify-content: flex-start;
+                padding: 14px 17px;
             }
 
             .menu-link span:not(.menu-icon) {
-                display: none;
+                display: inline;
             }
 
             .menu-toggle .arrow {
-                display: none;
+                display: inline;
             }
 
             .submenu {
-                padding-left: 0;
-                align-items: center;
+                padding: 10px 12px 12px 48px;
+                align-items: flex-start;
             }
 
             .submenu a {
-                font-size: 10px;
-                text-align: center;
-                padding: 6px 2px;
+                font-size: 14px;
+                text-align: left;
+                padding: 9px 0;
             }
 
             .logout-button span {
-                display: none;
+                display: inline;
             }
 
             .logout-button {
-                justify-content: center;
-                padding: 12px 5px;
+                justify-content: flex-start;
+                padding: 12px 20px;
             }
 
             .logout-section {
@@ -542,35 +567,90 @@
             }
 
             .main-content {
-                padding: 20px 12px;
+                width: 100%;
+                min-width: 0;
+                padding: 18px 14px 25px;
+            }
+
+            .mobile-menu-button {
+                display: inline-flex;
+                position: fixed;
+                top: 13px;
+                left: 13px;
+                z-index: 1002;
+                width: 40px;
+                height: 40px;
+                align-items: center;
+                justify-content: center;
+                border: 0;
+                border-radius: 10px;
+                background: #7524d9;
+                color: #fff;
+                font-size: 24px;
+                line-height: 1;
+                box-shadow: 0 2px 8px rgba(50, 20, 90, 0.2);
+                cursor: pointer;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 1000;
+                width: 100%;
+                height: 100%;
+                border: 0;
+                background: rgba(20, 10, 35, 0.42);
             }
 
             .top-header {
-                margin-bottom: 25px;
+                justify-content: flex-end;
+                min-height: 40px;
+                margin-bottom: 22px;
+                padding-left: 48px;
             }
 
             .welcome h2 {
-                font-size: 18px;
+                font-size: 19px;
+            }
+
+            .welcome p {
+                font-size: 13px;
             }
 
             .section-title {
                 font-size: 17px;
+                margin-bottom: 14px;
             }
 
             .stats-grid {
-                gap: 10px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                margin-bottom: 25px;
             }
 
             .stat-card {
-                min-height: 100px;
+                min-height: 105px;
+                padding: 18px 8px 12px;
             }
 
             .stat-number {
-                font-size: 23px;
+                font-size: 25px;
             }
 
             .stat-label {
                 font-size: 12px;
+            }
+
+            .recent-table-container {
+                width: 100%;
+                padding: 10px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .recent-table {
+                min-width: 520px;
             }
         }
 
@@ -593,9 +673,12 @@
 
 <div class="dashboard-container">
 
+    <button type="button" class="sidebar-overlay" id="sidebarOverlay"
+            aria-label="Close navigation menu" tabindex="-1"></button>
+
     <!-- SIDEBAR -->
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="dashboardSidebar">
 
         <div class="sidebar-logo">
             <img src="{{ asset('images/logo.png') }}" alt="WriteSmart Logo">
@@ -687,6 +770,12 @@
     <!-- MAIN CONTENT -->
 
     <main class="main-content">
+
+        <button type="button" class="mobile-menu-button" id="mobileMenuButton"
+                aria-label="Open navigation menu" aria-controls="dashboardSidebar"
+                aria-expanded="false">
+            &#9776;
+        </button>
 
         <!-- CLICKABLE PROFILE -->
 
@@ -865,6 +954,44 @@
         const toggle = document.getElementById('myWritingsToggle');
         const submenu = document.getElementById('myWritingsSubmenu');
         const arrow = document.getElementById('writingArrow');
+
+        const sidebar = document.getElementById('dashboardSidebar');
+        const menuButton = document.getElementById('mobileMenuButton');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function closeMobileMenu() {
+            sidebar.classList.remove('mobile-open');
+            sidebarOverlay.classList.remove('active');
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', 'Open navigation menu');
+        }
+
+        function openMobileMenu() {
+            sidebar.classList.add('mobile-open');
+            sidebarOverlay.classList.add('active');
+            menuButton.setAttribute('aria-expanded', 'true');
+            menuButton.setAttribute('aria-label', 'Close navigation menu');
+        }
+
+        menuButton.addEventListener('click', function () {
+            if (sidebar.classList.contains('mobile-open')) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
+        });
+
+        sidebarOverlay.addEventListener('click', closeMobileMenu);
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeMobileMenu();
+            }
+        });
+
+        sidebar.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', closeMobileMenu);
+        });
 
         // Ensure submenu is closed when page first loads
         submenu.hidden = true;
