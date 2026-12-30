@@ -23,13 +23,13 @@
             background: #ead0f8;
         }
 
-        /* SAME LAYOUT AS PEER FEEDBACK */
-
         .layout {
             display: flex;
             min-height: 100vh;
             gap: 12px;
         }
+
+        /* SIDEBAR */
 
         .sidebar {
             width: 205px;
@@ -116,7 +116,7 @@
             text-decoration: underline;
         }
 
-        /* LOGOUT - SAME STYLE AS SUBMIT WRITING */
+        /* LOGOUT */
 
         .logout-form {
             margin-top: auto;
@@ -149,7 +149,7 @@
             flex-shrink: 0;
         }
 
-        /* ANALYTICS BACKGROUND */
+        /* MAIN CONTENT */
 
         .main {
             flex: 1;
@@ -163,6 +163,13 @@
                 url('{{ asset('images/analytic.bg.png') }}');
             background-size: cover;
             background-position: center;
+        }
+
+        /* MOBILE MENU */
+
+        .mobile-menu-toggle,
+        .sidebar-overlay {
+            display: none;
         }
 
         .top {
@@ -201,6 +208,8 @@
             display: block;
         }
 
+        /* HEADING */
+
         .heading {
             margin-bottom: 24px;
         }
@@ -215,6 +224,7 @@
             margin: 0;
             font-size: 15px;
             color: #675576;
+            line-height: 1.6;
         }
 
         /* SUMMARY CARDS */
@@ -232,6 +242,7 @@
             border-radius: 15px;
             box-shadow: 0 5px 18px rgba(74,31,106,.08);
             border: 1px solid rgba(175,131,211,.2);
+            min-width: 0;
         }
 
         .summary-card strong {
@@ -246,7 +257,7 @@
             font-size: 14px;
         }
 
-        /* MAIN ANALYTICS GRID */
+        /* ANALYTICS GRID */
 
         .analytics-grid {
             display: grid;
@@ -260,6 +271,7 @@
             padding: 25px;
             border-radius: 17px;
             box-shadow: 0 8px 24px rgba(74,31,106,.1);
+            min-width: 0;
         }
 
         .panel-title {
@@ -279,6 +291,11 @@
             position: relative;
             height: 350px;
             width: 100%;
+            min-width: 0;
+        }
+
+        .chart-container canvas {
+            max-width: 100%;
         }
 
         .chart-note {
@@ -286,6 +303,7 @@
             font-size: 13px;
             color: #897b92;
             margin-top: 18px;
+            line-height: 1.5;
         }
 
         /* RIGHT COLUMN */
@@ -294,6 +312,7 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
+            min-width: 0;
         }
 
         .insight-item {
@@ -357,7 +376,7 @@
             color: #8b6aa5;
         }
 
-        /* RESPONSIVE */
+        /* TABLET */
 
         @media (max-width: 1050px) {
             .analytics-grid {
@@ -371,60 +390,170 @@
             }
         }
 
+        /* MOBILE */
+
         @media (max-width: 600px) {
+
+            .layout {
+                gap: 0;
+            }
+
             .sidebar {
-                width: 65px;
-                flex-basis: 65px;
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 250px;
+                flex: 0 0 250px;
+                height: 100vh;
+                min-height: 100vh;
+                z-index: 1001;
+                border-radius: 0 12px 12px 0;
+                transform: translateX(-105%);
+                transition: transform .3s ease;
+                overflow-y: auto;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
             }
 
             .logo {
-                width: 48px;
-                height: 48px;
+                width: 90px;
+                height: 90px;
             }
 
             .nav-link,
             .nav-button {
-                justify-content: center;
-                padding: 14px 5px;
+                justify-content: flex-start;
+                padding: 14px 17px;
             }
 
-            .nav-text,
+            .nav-text {
+                display: inline;
+            }
+
             .arrow {
-                display: none;
+                display: inline;
             }
 
             .submenu {
-                padding: 8px 4px;
-                text-align: center;
+                padding: 8px 12px 10px 49px;
+                text-align: left;
             }
 
             .submenu a {
-                font-size: 10px;
-            }
-
-            .logout-form {
-                margin-top: auto;
+                font-size: 13px;
             }
 
             .nav-item {
-                justify-content: center;
-                padding: 14px 5px;
+                justify-content: flex-start;
+                padding: 12px 20px;
             }
 
             .main {
-                padding: 22px 12px;
+                width: 100%;
+                padding: 18px 14px 30px;
+            }
+
+            .mobile-menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                border: none;
+                border-radius: 10px;
+                background: #782ed4;
+                color: white;
+                font-size: 24px;
+                cursor: pointer;
+                margin-bottom: 18px;
+            }
+
+            .sidebar-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(25,12,40,.45);
+                z-index: 1000;
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .top {
+                margin-bottom: 25px;
+            }
+
+            .user-profile {
+                font-size: 12px;
+            }
+
+            .heading {
+                margin-bottom: 20px;
             }
 
             .heading h1 {
-                font-size: 25px;
+                font-size: 24px;
             }
 
-            .panel {
+            .heading p {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+            .summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 14px;
+            }
+
+            .summary-card strong {
+                font-size: 23px;
+            }
+
+            .summary-card span {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .analytics-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 15px;
+            }
+
+            .panel,
+            .motivation-card {
                 padding: 16px;
             }
 
+            .panel-title {
+                font-size: 17px;
+            }
+
+            .panel-description {
+                font-size: 12px;
+                margin-bottom: 18px;
+            }
+
             .chart-container {
-                height: 290px;
+                height: 260px;
+            }
+
+            .chart-note {
+                font-size: 11px;
+            }
+
+            .motivation-card h2 {
+                font-size: 18px;
+            }
+
+            .motivation-card blockquote {
+                font-size: 13px;
             }
         }
     </style>
@@ -436,7 +565,7 @@
 
     <!-- SIDEBAR -->
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
 
         <img
             class="logo"
@@ -464,6 +593,7 @@
             </button>
 
             <div class="submenu" id="writingSubmenu" hidden>
+
                 <a href="{{ route('writing.create') }}">
                     Submit Writing
                 </a>
@@ -471,6 +601,7 @@
                 <a href="{{ route('writing.index') }}">
                     View Writings
                 </a>
+
             </div>
 
             <a class="nav-link" href="{{ route('feedback.index') }}">
@@ -491,29 +622,51 @@
             @csrf
 
             <button type="submit" class="nav-item">
+
                 <svg viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                     <path d="M16 17l5-5-5-5"/>
                     <path d="M21 12H9"/>
                 </svg>
+
                 <span class="nav-text">Log out</span>
+
             </button>
         </form>
 
     </aside>
 
+    <!-- MOBILE OVERLAY -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
     <!-- MAIN CONTENT -->
 
     <main class="main">
 
+        <!-- MOBILE MENU BUTTON -->
+
+        <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
         <!-- PROFILE -->
 
         <header class="top">
+
             <a href="{{ route('profile.edit') }}" class="user-profile">
+
                 <span>{{ Auth::user()->name ?? 'Student' }}</span>
 
                 <span class="user-icon" aria-hidden="true">
+
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor"
                          stroke-width="1.9"
@@ -522,19 +675,24 @@
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
                     </svg>
+
                 </span>
+
             </a>
+
         </header>
 
         <!-- PAGE HEADING -->
 
         <section class="heading">
+
             <h1>Writing Analytics</h1>
 
             <p>
                 Track your writing progress, review your peer feedback
                 and discover areas for improvement.
             </p>
+
         </section>
 
         <!-- SUMMARY CARDS -->
@@ -542,11 +700,17 @@
         <section class="summary">
 
             <div class="summary-card">
-                <strong>{{ $averagePeerScore !== null ? number_format($averagePeerScore, 1) . '/10' : '—' }}</strong>
+
+                <strong>
+                    {{ $averagePeerScore !== null ? number_format($averagePeerScore, 1) . '/10' : '—' }}
+                </strong>
+
                 <span>Average Peer Score</span>
+
             </div>
 
             <div class="summary-card">
+
                 <strong>
                     @if($writingImprovement !== null)
                         {{ $writingImprovement > 0 ? '+' : '' }}{{ number_format($writingImprovement, 1) }}
@@ -554,7 +718,9 @@
                         —
                     @endif
                 </strong>
+
                 <span>Writing Improvement (score points)</span>
+
             </div>
 
         </section>
@@ -563,7 +729,7 @@
 
         <section class="analytics-grid">
 
-            <!-- LEFT: PERFORMANCE CHART -->
+            <!-- PERFORMANCE CHART -->
 
             <div class="panel">
 
@@ -581,11 +747,13 @@
                 </div>
 
                 <p class="chart-note">
+
                     @if($averagePeerScore === null)
                         Your performance chart will appear after you receive peer feedback.
                     @else
                         Based on feedback received for your writing.
                     @endif
+
                 </p>
 
             </div>
@@ -607,37 +775,44 @@
                     </p>
 
                     <div class="insight-item">
+
                         <h3>Grammar</h3>
+
                         <p>
                             {{ $grammarCount }} grammar corrections identified from your saved AI analyses.
                         </p>
+
                     </div>
 
                     <div class="insight-item">
+
                         <h3>Vocabulary</h3>
+
                         <p>
                             {{ $vocabularyCount }} vocabulary improvement suggestions received.
                         </p>
+
                     </div>
 
                     <div class="insight-item">
+
                         <h3>Sentence Structure</h3>
+
                         <p>
                             {{ $sentenceStructureCount }} sentence structure suggestions received.
                         </p>
+
                     </div>
 
                 </div>
 
-                <!-- RANDOM MOTIVATION -->
+                <!-- MOTIVATION CARD -->
 
                 <div class="motivation-card">
 
                     <div class="motivation-icon">🌷</div>
 
-                    <h2>
-                        You're Doing Amazing!
-                    </h2>
+                    <h2>You're Doing Amazing!</h2>
 
                     <blockquote>
                         "{{ $randomQuote }}"
@@ -658,89 +833,132 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
 
-        // My Writings dropdown
+    // My Writings dropdown
 
-        const toggle = document.getElementById('writingToggle');
-        const submenu = document.getElementById('writingSubmenu');
-        const arrow = document.getElementById('writingArrow');
+    const toggle = document.getElementById('writingToggle');
+    const submenu = document.getElementById('writingSubmenu');
+    const arrow = document.getElementById('writingArrow');
 
-        toggle.addEventListener('click', function () {
+    toggle.addEventListener('click', function () {
 
-            const open = submenu.hidden;
+        const open = submenu.hidden;
 
-            submenu.hidden = !open;
+        submenu.hidden = !open;
 
-            toggle.setAttribute(
-                'aria-expanded',
-                String(open)
-            );
+        toggle.setAttribute('aria-expanded', String(open));
 
-            arrow.textContent = open ? '⌄' : '›';
+        arrow.textContent = open ? '⌄' : '›';
+
+    });
+
+    // Mobile sidebar
+
+    const mobileToggle = document.getElementById('mobileMenuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    function closeMobileMenu() {
+        sidebar.classList.remove('mobile-open');
+        overlay.classList.remove('show');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileToggle.addEventListener('click', function () {
+
+        const isOpen = sidebar.classList.toggle('mobile-open');
+
+        overlay.classList.toggle('show', isOpen);
+
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+
+    });
+
+    overlay.addEventListener('click', closeMobileMenu);
+
+    // Close menu after selecting a navigation link
+
+    sidebar.querySelectorAll('.nav-link, .submenu a').forEach(function (link) {
+
+        link.addEventListener('click', closeMobileMenu);
+
+    });
+
+    // Peer Feedback chart
+
+    const chartElement = document.getElementById('peerChart');
+
+    if (chartElement && typeof Chart !== 'undefined') {
+
+        new Chart(chartElement, {
+
+            type: 'bar',
+
+            data: {
+
+                labels: [
+                    'Idea Development',
+                    'Writing Clarity',
+                    'Paragraph Organisation'
+                ],
+
+                datasets: [{
+
+                    label: 'Average Peer Score',
+
+                    data: [
+                        {{ $ideaAverage !== null ? round($ideaAverage, 1) : 'null' }},
+                        {{ $clarityAverage !== null ? round($clarityAverage, 1) : 'null' }},
+                        {{ $organisationAverage !== null ? round($organisationAverage, 1) : 'null' }}
+                    ],
+
+                    backgroundColor: [
+                        '#a78bfa',
+                        '#c4b5fd',
+                        '#e9a8ee'
+                    ],
+
+                    borderRadius: 10,
+                    barThickness: 55
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    y: {
+                        beginAtZero: true,
+                        max: 10,
+
+                        ticks: {
+                            stepSize: 2
+                        }
+                    }
+
+                },
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    }
+
+                }
+
+            }
 
         });
 
-        // Peer Feedback chart
+    }
 
-        const chartElement = document.getElementById('peerChart');
-
-        if (chartElement && typeof Chart !== 'undefined') {
-
-            new Chart(chartElement, {
-
-                type: 'bar',
-
-                data: {
-                    labels: [
-                        'Idea Development',
-                        'Writing Clarity',
-                        'Paragraph Organisation'
-                    ],
-
-                    datasets: [{
-                        label: 'Average Peer Score',
-                        data: [
-                            {{ $ideaAverage !== null ? round($ideaAverage, 1) : 'null' }},
-                            {{ $clarityAverage !== null ? round($clarityAverage, 1) : 'null' }},
-                            {{ $organisationAverage !== null ? round($organisationAverage, 1) : 'null' }}
-                        ],
-                        backgroundColor: [
-                            '#a78bfa',
-                            '#c4b5fd',
-                            '#e9a8ee'
-                        ],
-                        borderRadius: 10,
-                        barThickness: 55
-                    }]
-                },
-
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 10,
-                            ticks: {
-                                stepSize: 2
-                            }
-                        }
-                    },
-
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    }
-                }
-
-            });
-
-        }
-
-    });
+});
 </script>
 
 </body>
